@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>China Dental Treatment Calculator - Time & Cost Savings</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .header .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 900px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .calculator {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            padding: 40px;
+        }
+        
+        @media (max-width: 992px) {
+            .calculator {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .section {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            color: #1e3c72;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title i {
+            font-size: 1.3rem;
+        }
+        
+        .input-group {
+            margin-bottom: 25px;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #495057;
+            font-size: 1.1rem;
+        }
+        
+        .input-group select,
+        .input-group input {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .input-group select:focus,
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .treatment-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .treatment-option {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .treatment-option:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .treatment-option.selected {
+            border-color: #667eea;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+        }
+        
+        .treatment-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #667eea;
+        }
+        
+        .treatment-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1e3c72;
+            margin-bottom: 5px;
+        }
+        
+        .treatment-desc {
+            color: #6c757d;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+        
+        .cost-input {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .cost-item {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            border: 1px solid #dee2e6;
+        }
+        
+        .cost-label {
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .cost-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e3c72;
+        }
+        
+        .cost-note {
+            font-size: 0.9rem;
+            color: #6c757d;
+            margin-top: 5px;
+        }
+        
+        .results {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+            padding: 40px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .results-title {
+            font-size: 2rem;
+            color: #1e3c72;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+        
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .comparison-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .comparison-card.us {
+            border-top: 5px solid #dc3545;
+        }
+        
+        .comparison-card.china {
+            border-top: 5px solid #28a745;
+        }
+        
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #1e3c72;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .card-badge {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .badge-us {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .badge-china {
+            background: #28a745;
+            color: white;
+        }
+        
+        .time-line, .cost-breakdown {
+            margin: 25px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+        
+        .detail-label {
+            font-weight: 600;
+            color: #495057;
+        }
+        
+        .detail-value {
+            font-weight: 700;
+            color: #1e3c72;
+        }
+        
+        .total-box {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #1e3c72;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 3px solid #dee2e6;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .savings-highlight {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+        
+        .savings-title {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .savings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .savings-item {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .savings-amount {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin: 10px 0;
+        }
+        
+        .savings-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .contact-section {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin-top: 40px;
+        }
+        
+        .contact-title {
+            font-size: 2rem;
+            margin-bottom: 25px;
+            font-weight: 700;
+            text-align: center;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .contact-item {
+            text-align: center;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        
+        .contact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #667eea;
+        }
+        
+        .contact-method {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .contact-detail {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 18px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+            transform: translateY(-3px);
+        }
+        
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #218838;
+            transform: translateY(-3px);
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: #6c757d;
+            font-size: 0.9rem;
+            border-top: 1px solid #dee2e6;
+            background: #f8f9fa;
+        }
+        
+        .highlight {
+            color: #dc3545;
+            font-weight: 700;
+        }
+        
+        .highlight-green {
+            color: #28a745;
+            font-weight: 700;
+        }
+        
+        .info-note {
+            background: #e7f3ff;
+            border-left: 4px solid #007bff;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-size: 0.95rem;
+        }
+        
+        .currency {
+            font-size: 0.9em;
+            margin-right: 2px;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-calculator"></i> China Dental Treatment Calculator</h1>
+            <p class="subtitle">Calculate your time and cost savings by choosing top-quality dental treatment in China. Start treatment within 48 hours of arrival, avoid months of waiting in the US!</p>
+        </div>
+        
+        <div class="calculator">
+            <div class="section">
+                <h2 class="section-title"><i class="fas fa-tooth"></i> 1. Select Your Treatment</h2>
+                <div class="treatment-options">
+                    <div class="treatment-option" data-treatment="implant" onclick="selectTreatment('implant')">
+                        <div class="treatment-icon">🦷</div>
+                        <div class="treatment-name">Dental Implant</div>
+                        <div class="treatment-desc">Single or multiple tooth implants</div>
+                    </div>
+                    
+                    <div class="treatment-option" data-treatment="crown" onclick="selectTreatment('crown')">
+                        <div class="treatment-icon">👑</div>
+                        <div class="treatment-name">Dental Crown</div>
+                        <div class="treatment-desc">Crown restoration for damaged teeth</div>
+                    </div>
+                    
+                    <div class="treatment-option" data-treatment="fullmouth" onclick="selectTreatment('fullmouth')">
+                        <div class="treatment-icon">😁</div>
+                        <div class="treatment-name">Full Mouth Restoration</div>
+                        <div class="treatment-desc">Complete dental reconstruction</div>
+                    </div>
+                    
+                    <div class="treatment-option" data-treatment="ortho" onclick="selectTreatment('ortho')">
+                        <div class="treatment-icon">🦷</div>
+                        <div class="treatment-name">Orthodontics</div>
+                        <div class="treatment-desc">Braces or clear aligners</div>
+                    </div>
+                    
+                    <div class="treatment-option" data-treatment="cosmetic" onclick="selectTreatment('cosmetic')">
+                        <div class="treatment-icon">✨</div>
+                        <div class="treatment-name">Cosmetic Dentistry</div>
+                        <div class="treatment-desc">Veneers, whitening, smile makeover</div>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label for="complexity"><i class="fas fa-stethoscope"></i> 2. Treatment Complexity</label>
+                    <select id="complexity" onchange="calculateAll()">
+                        <option value="simple">Simple (single tooth, no complications)</option>
+                        <option value="medium" selected>Medium (multiple teeth, standard treatment)</option>
+                        <option value="complex">Complex (full mouth, multi-disciplinary)</option>
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <label for="location"><i class="fas fa-map-marker-alt"></i> 3. Your Location in US</label>
+                    <select id="location" onchange="calculateAll()">
+                        <option value="major">Major city (NYC, LA, Chicago, etc.)</option>
+                        <option value="suburban" selected>Suburban or mid-sized city</option>
+                        <option value="rural">Rural or remote area</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2 class="section-title"><i class="fas fa-dollar-sign"></i> 4. Cost & Personal Details</h2>
+                
+                <div class="input-group">
+                    <label for="usCost"><i class="fas fa-file-invoice-dollar"></i> US Treatment Cost Estimate</label>
+                    <input type="number" id="usCost" placeholder="Enter estimated US cost in USD" min="500" max="50000" step="100" value="5000" onchange="calculateAll()">
+                    <div class="cost-note">Based on your dentist's quote or average US prices</div>
+                </div>
+                
+                <div class="input-group">
+                    <label for="insurance"><i class="fas fa-shield-alt"></i> Dental Insurance Coverage</label>
+                    <select id="insurance" onchange="calculateAll()">
+                        <option value="none">No dental insurance</option>
+                        <option value="basic" selected>Basic insurance (limited coverage)</option>
+                        <option value="premium">Premium insurance (good coverage)</option>
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <label for="urgency"><i class="fas fa-clock"></i> Treatment Urgency</label>
+                    <select id="urgency" onchange="calculateAll()">
+                        <option value="elective">Elective (can wait)</option>
+                        <option value="needed" selected>Needed (want soon)</option>
+                        <option value="urgent">Urgent (pain or function issues)</option>
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <label for="travel"><i class="fas fa-plane"></i> Openness to International Travel</label>
+                    <select id="travel" onchange="calculateAll()">
+                        <option value="very">Very open (enjoy travel experiences)</option>
+                        <option value="somewhat" selected>Somewhat open (willing to travel for treatment)</option>
+                        <option value="reluctant">Reluctant (but will consider)</option>
+                    </select>
+                </div>
+                
+                <div class="info-note">
+                    <i class="fas fa-info-circle"></i> <strong>Note:</strong> China treatment costs include: treatment fee + our service package (travel arrangements, translation, accommodation) + travel expenses. Total cost is typically 20-40% lower than US treatment.
+                </div>
+            </div>
+        </div>
+        
+        <div class="results" id="resultsSection" style="display: none;">
+            <h2 class="results-title"><i class="fas fa-chart-line"></i> Your Time & Cost Savings Results</h2>
+            
+            <div class="comparison-grid">
+                <div class="comparison-card us">
+                    <div class="card-title">
+                        🇺🇸 US Treatment
+                        <span class="card-badge badge-us">Traditional Approach</span>
+                    </div>
+                    
+                    <div class="time-line">
+                        <div class="detail-item">
+                            <span class="detail-label">Initial consultation wait</span>
+                            <span class="detail-value" id="usWait1">3-4 weeks</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Examination & assessment</span>
+                            <span class="detail-value" id="usWait2">1-2 weeks</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Treatment planning</span>
+                            <span class="detail-value" id="usWait3">1-2 weeks</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Treatment start wait</span>
+                            <span class="detail-value" id="usWait4">2-4 months</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Treatment duration</span>
+                            <span class="detail-value" id="usTreatment">6-12 months</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Clinic visits required</span>
+                            <span class="detail-value" id="usVisits">15-20 visits</span>
+                        </div>
+                    </div>
+                    
+                    <div class="cost-breakdown">
+                        <div class="detail-item">
+                            <span class="detail-label">Treatment cost</span>
+                            <span class="detail-value"><span class="currency">$</span><span id="usTreatmentCost">5,000</span></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Insurance coverage</span>
+                            <span class="detail-value"><span class="currency">$</span><span id="usInsurance">1,000</span></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Out-of-pocket cost</span>
+                            <span class="detail-value"><span class="currency">$</span><span id="usOutOfPocket">4,000</span></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Travel & time cost</span>
+                            <span class="detail-value"><span class="currency">$</span><span id="usTimeCost">1,500</span></span>
+                        </div>
+                    </div>
+                    
+                    <div class="total-box">
+                        <span>Total Time & Cost:</span>
+                        <span><span class="currency">$</span><span id="usTotalCost">5,500</span> + <span id="usTotalTime">6-12 months</span></span>
+                    </div>
+                </div>
+                
+                <div class="comparison-card china">
+                    <div class="card-title">
+                        🇨🇳 China Treatment
+                        <span class="card-badge badge-china">48-Hour Fast Track</span>
+                    </div>
+                    
+                    <div class="time-line">
+                        <div class="detail-item">
+                            <span class="detail-label">Online consultation & prep</span>
+                            <span class="detail-value" id="chinaPrep">1-2 months</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Arrival in China</span>
+                            <span class="detail-value">Day 1</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Treatment start time</span>
+                            <span class="detail-value highlight-green">Within 48 hours</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Concentrated treatment</span>
+                            <span class="detail-value" id="chinaTreatment">2-4 weeks</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Clinic visits required</span>
+                            <span class="detail-value" id="chinaVisits">Daily treatment</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Return home</span>
+                            <span class="detail-value">After treatment completion</span>
+                        </div>
+                    </div>
+                    
+                    <div class="cost-breakdown">
+                        <div class="detail-item">
+                            <span class="detail-label">China treatment cost</span>
+                            <span class="detail-value"><span class="currency">$</span><span id="chinaTreatmentCost">1,500</span></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Our service package</span>
+                            <span class="detail-value"><span class="currency">$</span><span id="chinaServiceFee">800</span></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Travel expenses</span>
+                            <span class="detail-value"><span class="currency">$</span><span id="chinaTravelCost">2,000</span></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Total China cost</span>
+                            <span class="detail-value"><span class="currency">$</span><span id="chinaTotalCost">4,300</span></span>
+                        </div>
+                    </div>
+                    
+                    <div class="total-box">
+                        <span>Total Time & Cost:</span>
+                        <span><span class="currency">$</span><span id="chinaFinalCost">4,300</span> + <span id="chinaTotalTime">2-4 weeks</span></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="savings-highlight">
+                <div class="savings-title">🎉 Your Total Savings</div>
+                <div class="savings-grid">
+                    <div class="savings-item">
+                        <div class="savings-amount" id="timeSavings">4-8 months</div>
+                        <div class="savings-label">Time Saved</div>
+                    </div>
+                    <div class="savings-item">
+                        <div class="savings-amount"><span class="currency">$</span><span id="costSavings">1,200</span></div>
+                        <div class="savings-label">Cost Saved</div>
+                    </div>
+                    <div class="savings-item">
+                        <div class="savings-amount" id="visitSavings">15-20 visits</div>
+                        <div class="savings-label">Fewer Clinic Visits</div>
+                    </div>
+                    <div class="savings-item">
+                        <div class="savings-amount">48 hours</div>
+                        <div class="savings-label">Fast Treatment Start</div>
+                    </div>
+                </div>
+                <div class="savings-desc">
+                    By choosing China's 48-hour fast-track treatment, you save <span class="highlight-green" id="savingsMonths">4-8 months</span> of waiting time and approximately <span class="highlight-green"><span class="currency">$</span><span id="savingsDollars">1,200</span></span> in total costs, while enjoying a complete travel experience with our full-service support.
+                </div>
+            </div>
+            
+            <div class="contact-section">
+                <div class="contact-title"><i class="fas fa-phone-alt"></i> Contact Us for Your China Treatment</div>
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <div class="contact-method">Email</div>
+                        <div class="contact-detail">contact@china-dental-travel.com</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fab fa-telegram"></i></div>
+                        <div class="contact-method">Telegram</div>
+                        <div class="contact-detail">+1 956 922 1708</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                        <div class="contact-method">Call/WhatsApp</div>
+                        <div class="contact-detail">+1 956 922 1708</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-calendar-check"></i></div>
+                        <div class="contact-method">Free Consultation</div>
+                        <div class="contact-detail">Schedule online anytime</div>
+                    </div>
+                </div>
+                
+                <div class="info-note" style="background: rgba(255,255,255,0.2); border-left-color: #28a745;">
+                    <i class="fas fa-check-circle"></i> <strong>What's included in our service:</strong> JCI-certified hospitals, US-trained dentists, complete travel arrangements (flights, accommodation, transportation), medical translation, visa assistance, and 24/7 support.
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="scheduleConsultation()">
+                    <i class="fas fa-calendar-alt"></i> Schedule Free Consultation
+                </button>
+                <button class="btn btn-success" onclick="emailResults()">
+                    <i class="fas fa-envelope"></i> Email Me These Results
+                </button>
+                <button class="btn btn-secondary" onclick="printResults()">
+                    <i class="fas fa-print"></i> Print/Download Results
+                </button>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>© 2026 China Dental Bridges - Medical Tourism Experts | This calculator provides estimates based on industry averages and actual cases. Actual results may vary based on individual circumstances.</p>
+            <p><i class="fas fa-shield-alt"></i> All partner hospitals are JCI-certified with US-trained dentists | <i class="fas fa-clock"></i> Treatment starts within 48 hours of arrival in China</p>
+            <p><i class="fab fa-telegram"></i> Contact: +1 956 922 1708 (Telegram/WhatsApp/Call)</p>
+        </div>
+    </div>
+
+    <script>
+        let selectedTreatment = 'implant';
+        
+        // Treatment data with time and cost information
+        const treatmentData = {
+            implant: {
+                name: 'Dental Implant',
+                us: {
+                    wait1: '3-4 weeks',
+                    wait2: '1-2 weeks',
+                    wait3: '1-2 weeks',
+                    wait4: '2-4 months',
+                    treatment: '6-9 months',
+                    visits: '8-12 visits',
+                    totalTime: '6-9 months',
+                    baseCost: 5000,
+                    insuranceCoverage: 0.2, // 20%
+                    timeCost: 1500
+                },
+                china: {
+                    prep: '1-2 months',
+                    treatment: '2-3 weeks',
+                    visits: 'Daily treatment',
+                    totalTime: '2-3 weeks',
+                    treatmentCost: 1500,
+                    serviceFee: 800,
+                    travelCost: 2000
+                }
+            },
+            crown: {
+                name: 'Dental Crown',
+                us: {
+                    wait1: '2-3 weeks',
+                    wait2: '1 week',
+                    wait3: '1 week',
+                    wait4: '1-2 months',
+                    treatment: '3-4 weeks',
+                    visits: '3-4 visits',
+                    totalTime: '2-3 months',
+                    baseCost: 2000,
+                    insuranceCoverage: 0.3, // 30%
+                    timeCost: 800
+                },
+                china: {
+                    prep: '1-2 months',
+                    treatment: '1-2 weeks',
+                    visits: 'Daily treatment',
+                    totalTime: '1-2 weeks',
+                    treatmentCost: 600,
+                    serviceFee: 400,
+                    travelCost: 1800
+                }
+            },
+            fullmouth: {
+                name: 'Full Mouth Restoration',
+                us: {
+                    wait1: '4-6 weeks',
+                    wait2: '2-3 weeks',
+                    wait3: '2-3 weeks',
+                    wait4: '3-6 months',
+                    treatment: '8-12 months',
+                    visits: '15-20 visits',
+                    totalTime: '9-15 months',
+                    baseCost: 25000,
+                    insuranceCoverage: 0.1, // 10%
+                    timeCost: 3000
+                },
+                china: {
+                    prep: '1-2 months',
+                    treatment: '3-4 weeks',
+                    visits: 'Daily treatment',
+                    totalTime: '3-4 weeks',
+                    treatmentCost: 10000,
+                    serviceFee: 3000,
+                    travelCost: 3000
+                }
+            },
+            ortho: {
+                name: 'Orthodontics',
+                us: {
+                    wait1: '2-4 weeks',
+                    wait2: '1-2 weeks',
+                    wait3: '1-2 weeks',
+                    wait4: '1-2 months',
+                    treatment: '18-24 months',
+                    visits: '20-30 visits',
+                    totalTime: '20-26 months',
+                    baseCost: 6000,
+                    insuranceCoverage: 0.25, // 25%
+                    timeCost: 2000
+                },
+                china: {
+                    prep: '1-2 months',
+                    treatment: 'Requires multiple visits',
+                    visits: 'Regular follow-ups',
+                    totalTime: 'Long-term, periodic visits',
+                    treatmentCost: 3000,
+                    serviceFee: 1500,
+                    travelCost: 2500
+                }
+            },
+            cosmetic: {
+                name: 'Cosmetic Dentistry',
+                us: {
+                    wait1: '2-3 weeks',
+                    wait2: '1 week',
+                    wait3: '1 week',
+                    wait4: '1-2 months',
+                    treatment: '2-4 weeks',
+                    visits: '3-5 visits',
+                    totalTime: '2-3 months',
+                    baseCost: 8000,
+                    insuranceCoverage: 0.05, // 5%
+                    timeCost: 1200
+                },
+                china: {
+                    prep: '1-2 months',
+                    treatment: '1-2 weeks',
+                    visits: 'Daily treatment',
+                    totalTime: '1-2 weeks',
+                    treatmentCost: 3000,
+                    serviceFee: 1200,
+                    travelCost: 2200
+                }
+            }
+        };
+        
+        function selectTreatment(treatment) {
+            selectedTreatment = treatment;
+            
+            // Update selected state
+            document.querySelectorAll('.treatment-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            document.querySelector(`[data-treatment="${treatment}"]`).classList.add('selected');
+            
+            // Update US cost estimate based on selected treatment
+            const data = treatmentData[treatment];
+            document.getElementById('usCost').value = data.us.baseCost;
+            
+            calculateAll();
+        }
+        
+        function calculateAll() {
+            const data = treatmentData[selectedTreatment];
+            const complexity = document.getElementById('complexity').value;
+            const location = document.getElementById('location').value;
+            const usCost = parseFloat(document.getElementById('usCost').value) || data.us.baseCost;
+            const insurance = document.getElementById('insurance').value;
+            const urgency = document.getElementById('urgency').value;
+            const travel = document.getElementById('travel').value;
+            
+            // Adjust multipliers based on inputs
+            let timeMultiplier = 1;
+            if (complexity === 'simple') timeMultiplier = 0.8;
+            if (complexity === 'complex') timeMultiplier = 1.2;
+            
+            let locationMultiplier = 1;
+            if (location === 'major') locationMultiplier = 0.9;
+            if (location === 'rural') locationMultiplier = 1.3;
+            
+            // Insurance coverage adjustment
+            let insuranceMultiplier = 1;
+            if (insurance === 'none') insuranceMultiplier = 0;
+            if (insurance === 'basic') insuranceMultiplier = data.us.insuranceCoverage;
+            if (insurance === 'premium') insuranceMultiplier = data.us.insuranceCoverage * 1.5;
+            
+            // Urgency adjustment
+            let urgencyMultiplier = 1;
+            if (urgency === 'urgent') urgencyMultiplier = 0.8;
+            if (urgency === 'elective') urgencyMultiplier = 1.2;
+            
+            // Travel willingness adjustment for China costs
+            let travelMultiplier = 1;
+            if (travel === 'very') travelMultiplier = 0.9;
+            if (travel === 'reluctant') travelMultiplier = 1.1;
+            
+            // Calculate US costs
+            const usTreatmentCost = usCost;
+            const usInsuranceCoverage = usTreatmentCost * insuranceMultiplier;
+            const usOutOfPocket = usTreatmentCost - usInsuranceCoverage;
+            const usTimeCost = data.us.timeCost * timeMultiplier;
+            const usTotalCost = usOutOfPocket + usTimeCost;
+            
+            // Calculate China costs
+            const chinaTreatmentCost = data.china.treatmentCost * (complexity === 'complex' ? 1.3 : 1);
+            const chinaServiceFee = data.china.serviceFee;
+            const chinaTravelCost = data.china.travelCost * travelMultiplier;
+            const chinaTotalCost = chinaTreatmentCost + chinaServiceFee + chinaTravelCost;
+            
+            // Calculate savings
+            const costSavings = usTotalCost - chinaTotalCost;
+            const savingsPercentage = Math.round((costSavings / usTotalCost) * 100);
+            
+            // Update US timeline
+            document.getElementById('usWait1').textContent = adjustTime(data.us.wait1, locationMultiplier * urgencyMultiplier);
+            document.getElementById('usWait2').textContent = adjustTime(data.us.wait2, 1);
+            document.getElementById('usWait3').textContent = adjustTime(data.us.wait3, 1);
+            document.getElementById('usWait4').textContent = adjustTime(data.us.wait4, complexity === 'complex' ? 1.3 : 1);
+            document.getElementById('usTreatment').textContent = adjustTime(data.us.treatment, timeMultiplier);
+            document.getElementById('usVisits').textContent = adjustVisits(data.us.visits, complexity);
+            
+            // Update US costs
+            document.getElementById('usTreatmentCost').textContent = formatCurrency(usTreatmentCost);
+            document.getElementById('usInsurance').textContent = formatCurrency(usInsuranceCoverage);
+            document.getElementById('usOutOfPocket').textContent = formatCurrency(usOutOfPocket);
+            document.getElementById('usTimeCost').textContent = formatCurrency(usTimeCost);
+            document.getElementById('usTotalCost').textContent = formatCurrency(usTotalCost);
+            document.getElementById('usTotalTime').textContent = adjustTime(data.us.totalTime, timeMultiplier * locationMultiplier);
+            
+            // Update China timeline
+            document.getElementById('chinaPrep').textContent = data.china.prep;
+            document.getElementById('chinaTreatment').textContent = data.china.treatment;
+            document.getElementById('chinaVisits').textContent = data.china.visits;
+            
+            // Update China costs
+            document.getElementById('chinaTreatmentCost').textContent = formatCurrency(chinaTreatmentCost);
+            document.getElementById('chinaServiceFee').textContent = formatCurrency(chinaServiceFee);
+            document.getElementById('chinaTravelCost').textContent = formatCurrency(chinaTravelCost);
+            document.getElementById('chinaTotalCost').textContent = formatCurrency(chinaTotalCost);
+            document.getElementById('chinaFinalCost').textContent = formatCurrency(chinaTotalCost);
+            document.getElementById('chinaTotalTime').textContent = data.china.totalTime;
+            
+            // Update savings
+            const timeSavingsText = calculateTimeSavings(data.us.totalTime, data.china.totalTime);
+            document.getElementById('timeSavings').textContent = timeSavingsText;
+            document.getElementById('costSavings').textContent = formatCurrency(Math.max(0, costSavings));
+            document.getElementById('visitSavings').textContent = adjustVisits(data.us.visits, complexity);
+            document.getElementById('savingsMonths').textContent = timeSavingsText;
+            document.getElementById('savingsDollars').textContent = formatCurrency(Math.max(0, costSavings));
+            
+            // Show results
+            document.getElementById('resultsSection').style.display = 'block';
+            
+            // Scroll to results
+            document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function adjustTime(timeStr, multiplier) {
+            if (timeStr.includes('-')) {
+                const [min, max] = timeStr.split('-').map(t => t.trim());
+                const unit = max.match(/[^\d\s]+/)[0];
+                const minNum = parseInt(min);
+                const maxNum = parseInt(max);
+                
+                const newMin = Math.round(minNum * multiplier);
+                const newMax = Math.round(maxNum * multiplier);
+                
+                return `${newMin}-${newMax} ${unit}`;
+            }
+            return timeStr;
+        }
+        
+        function adjustVisits(visitsStr, complexity) {
+            const visits = visitsStr.match(/\d+/g);
+            if (!visits) return visitsStr;
+            
+            const minVisits = parseInt(visits[0]);
+            const maxVisits = parseInt(visits[1] || visits[0]);
+            
+            let multiplier = 1;
+            if (complexity === 'simple') multiplier = 0.7;
+            if (complexity === 'complex') multiplier = 1.5;
+            
+            const newMin = Math.round(minVisits * multiplier);
+            const newMax = Math.round(maxVisits * multiplier);
+            
+            return `${newMin}-${newMax} visits`;
+        }
+        
+        function calculateTimeSavings(usTime, chinaTime) {
+            // Simple calculation for demonstration
+            if (usTime.includes('months') && chinaTime.includes('weeks')) {
+                const usMonths = usTime.match(/\d+/g).map(Number);
+                const avgUsMonths = (usMonths[0] + (usMonths[1] || usMonths[0])) / 2;
+                return `${Math.round(avgUsMonths - 1)}-${Math.round(avgUsMonths)} months`;
+            }
+            return 'Significant time';
+        }
+        
+        function formatCurrency(amount) {
+            return amount.toLocaleString('en-US', {
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            });
+        }
+        
+        function scheduleConsultation() {
+            const treatment = treatmentData[selectedTreatment].name;
+            const usCost = document.getElementById('usCost').value;
+            const savings = document.getElementById('costSavings').textContent;
+            const timeSavings = document.getElementById('timeSavings').textContent;
+            
+            const subject = encodeURIComponent(`Consultation Request: ${treatment} Treatment in China`);
+            const body = encodeURIComponent(`Hello,\n\nI'm interested in learning more about ${treatment} treatment in China.\n\nBased on the calculator:\n- Estimated US cost: $${usCost}\n- Potential savings: $${savings}\n- Time savings: ${timeSavings}\n\nPlease contact me to schedule a free consultation.\n\nBest regards,`);
+            
+            // For now using mailto, but you should replace with your actual email
+            window.location.href = `mailto:?subject=${subject}&body=${body}`;
+            // Note: You should set up a proper email address and replace this
+            // For now, users can enter their own email address
+        }
+        
+        function emailResults() {
+            const treatment = treatmentData[selectedTreatment].name;
+            const usTotal = document.getElementById('usTotalCost').textContent;
+            const chinaTotal = document.getElementById('chinaFinalCost').textContent;
+            const savings = document.getElementById('costSavings').textContent;
+            const timeSavings = document.getElementById('timeSavings').textContent;
+            
+            const subject = encodeURIComponent(`My China Dental Treatment Savings: $${savings} & ${timeSavings}`);
+            const body = encodeURIComponent(`China Dental Treatment Calculator Results:\n\nTreatment: ${treatment}\n\n🇺🇸 US Treatment:\n- Total cost: $${usTotal}\n- Time required: ${document.getElementById('usTotalTime').textContent}\n\n🇨🇳 China Treatment:\n- Total cost: $${chinaTotal}\n- Time required: ${document.getElementById('chinaTotalTime').textContent}\n- Treatment starts: Within 48 hours of arrival\n\n🎉 Your Savings:\n- Cost savings: $${savings}\n- Time savings: ${timeSavings}\n- Fewer clinic visits: ${document.getElementById('visitSavings').textContent}\n\nContact Us for Free Consultation:\n📱 Telegram: +1 956 922 1708\n📞 Call/WhatsApp: +1 956 922 1708\n💬 Message us anytime for personalized treatment plan`);
+            
+            window.location.href = `mailto:?subject=${subject}&body=${body}`;
+        }
+        
+        function printResults() {
+            window.print();
+        }
+        
+        // Initialize calculator
+        document.addEventListener('DOMContentLoaded', function() {
+            selectTreatment('implant');
+            
+            // Add input validation for US cost
+            document.getElementById('usCost').addEventListener('input', function() {
+                let value = parseFloat(this.value);
+                if (value < 500) this.value = 500;
+                if (value > 50000) this.value = 50000;
+                calculateAll();
+            });
+        });
+    </script>
+</body>
+</html>
